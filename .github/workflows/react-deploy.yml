@@ -1,7 +1,7 @@
 
 name: React CI CD Cloudflare
 
-on:
+"on":
   push:
     branches:
       - main
@@ -60,9 +60,9 @@ jobs:
       - name: Build React
         run: npm run build
 
-      - - name: Deploy to Cloudflare Pages
-  uses: cloudflare/wrangler-action@v3
-  with:
-    apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-    accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-    command: pages deploy dist --project-name=YOUR_PROJECT_NAME
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=YOUR_PROJECT_NAME
